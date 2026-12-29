@@ -1,0 +1,53 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Mind Mailbox - S3 Static Website Hosting CloudFormation Template'
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: 'S3 Bucket Name (must be globally unique and lowercase, e.g. mind-mailbox-20219-gaeun)'
+    AllowedPattern: '^[a-z0-9][a-z0-9.-]+[a-z0-9]$'
+    ConstraintDescription: 'Bucket name must be lowercase letters, numbers, hyphens, and periods.'
+
+Resources:
+  # 1. 정적 웹 호스팅용 S3 버킷 생성
+  WebsiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      # 웹사이트 호스팅 활성화
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+      # 퍼블릭 웹 접근을 허용하기 위한 블록 해제
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+
+  # 2. S3 버킷 퍼블릭 읽기(Read) 정책 부여
+  WebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebsiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: PublicReadGetObject
+            Effect: Allow
+            Principal: '*'
+            Action: 's3:GetObject'
+            Resource: !Sub 'arn:aws:s3:::${WebsiteBucket}/*'
+
+Outputs:
+  WebsiteURL:
+    Description: '마음우체통 웹사이트 접속 URL'
+    Value: !GetAtt WebsiteBucket.WebsiteURL
+
+  BucketName:
+    Description: '생성된 S3 버킷 이름'
+    Value: !Ref WebsiteBucket
+
+  BucketArn:
+    Description: 'S3 버킷 ARN'
+    Value: !GetAtt WebsiteBucket.Arn

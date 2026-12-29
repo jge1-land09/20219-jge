@@ -1,0 +1,49 @@
+name: Deploy to AWS S3 using CloudFormation
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # GitHub 웹 콘솔에서 수동 실행도 가능하도록 지원
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 저장소 코드 체크아웃
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. AWS 인증 설정
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION || 'ap-northeast-2' }}
+
+      # 3. CloudFormation 스택 배포 (S3 버킷 및 웹 호스팅 정책 자동 생성/업데이트)
+      - name: Deploy CloudFormation Stack
+        run: |
+          aws cloudformation deploy \
+            --template-file template.yaml \
+            --stack-name mind-mailbox-stack \
+            --parameter-overrides BucketName=${{ secrets.S3_BUCKET_NAME }} \
+            --no-fail-on-empty-changeset
+
+      # 4. S3_배포용 웹 서비스 파일들을 S3 버킷으로 자동 업로드
+      - name: Sync Web Files to S3 Bucket
+        run: |
+          aws s3 sync ./S3_배포용 s3://${{ secrets.S3_BUCKET_NAME }} --delete
+
+      # 5. 배포 완료 및 웹사이트 URL 출력
+      - name: Deployment Summary
+        run: |
+          REGION="${{ secrets.AWS_REGION || 'ap-northeast-2' }}"
+          BUCKET="${{ secrets.S3_BUCKET_NAME }}"
+          URL="http://${BUCKET}.s3-website.${REGION}.amazonaws.com"
+          echo "### 🚀 마음우체통 배포가 성공적으로 완료되었습니다!" >> $GITHUB_STEP_SUMMARY
+          echo "- **S3 버킷 이름**: \`${BUCKET}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **접속 URL**: [${URL}](${URL})" >> $GITHUB_STEP_SUMMARY
+          echo "Deploy URL: ${URL}"
