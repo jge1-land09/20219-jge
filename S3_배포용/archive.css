@@ -1,0 +1,330 @@
+﻿    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #333D4B;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    .subpage-container { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 2rem; }
+    .sub-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid #F2F4F6; }
+    .brand-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #191F28; }
+    .brand-category { font-weight: 600; color: #6B7684; margin-left: 0.5rem; font-size: 1.15rem; }
+    .btn-close-window { background: #F2F4F6; border: none; border-radius: 12px; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 600; color: #4E5968; cursor: pointer; transition: background 0.2s; }
+    .btn-close-window:hover { background: #E5E8EB; }
+    .page-hero { text-align: center; margin: 1rem 0 1.5rem; }
+    .page-title { font-size: 1.85rem; font-weight: 700; color: #191F28; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .page-desc { font-size: 1.05rem; color: #6B7684; }
+    .content-card { background: #FFFFFF; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); border: 1px solid #F2F4F6; }
+    input[type="text"], textarea, select { width: 100%; border: 1.5px solid #E5E8EB; border-radius: 16px; padding: 1rem 1.2rem; font-size: 1rem; font-family: inherit; outline: none; transition: border-color 0.2s; background: #FAFAFB; color: #191F28; }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: #90C2DE; background: #FFFFFF; }
+    .btn-action { border: none; border-radius: 18px; padding: 1rem 2rem; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .btn-action:hover { transform: translateY(-2px); }
+    .btn-action:active { transform: translateY(0); }
+
+    /* 보관함 전용 커스텀 스타일 */
+    .archive-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: #FAFAFB;
+      border: 1px solid #F2F4F6;
+      border-radius: 18px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .stat-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .stat-count {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #191F28;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #8B95A1;
+      margin-top: 0.2rem;
+    }
+
+    /* 오늘 날씨 위젯 배너 */
+    .weather-summary-banner {
+      background: linear-gradient(135deg, #FFF9EB 0%, #FFFDF7 100%);
+      border: 1.5px solid #FFE4A0;
+      border-radius: 20px;
+      padding: 1.3rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .weather-summary-icon {
+      font-size: 2.4rem;
+      flex-shrink: 0;
+    }
+
+    .weather-summary-content h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #191F28;
+      margin-bottom: 0.25rem;
+    }
+
+    .weather-summary-content p {
+      font-size: 0.95rem;
+      color: #4E5968;
+      line-height: 1.45;
+    }
+
+    /* 필터 탭 */
+    .tab-bar {
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #F2F4F6;
+    }
+
+    .tab-btn {
+      background: #F2F4F6;
+      border: none;
+      border-radius: 14px;
+      padding: 0.65rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #6B7684;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #E5E8EB;
+      color: #333D4B;
+    }
+
+    .tab-btn.active {
+      background: #191F28;
+      color: #FFFFFF;
+    }
+
+    /* 기록 아이템 카드 */
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .record-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F2F4F6;
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .record-card:hover {
+      border-color: #E5E8EB;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .record-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .record-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .tag-counsel { background: #E8F5E9; color: #2E7D32; }
+    .tag-solution { background: #E3F2FD; color: #1565C0; }
+    .tag-decision { background: #FFF3E0; color: #E65100; }
+    .tag-bamboo { background: #F3E5F5; color: #7B1FA2; }
+    .tag-prescription { background: #FFF3E0; color: #E65100; border: 1px solid #FFE0B2; }
+
+    .record-date {
+      font-size: 0.85rem;
+      color: #8B95A1;
+    }
+
+    .record-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #191F28;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .record-body {
+      font-size: 0.98rem;
+      color: #4E5968;
+      line-height: 1.6;
+      background: #FAFAFB;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .record-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .btn-small {
+      border: none;
+      border-radius: 10px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary {
+      background: #F2F4F6;
+      color: #4E5968;
+    }
+    .btn-secondary:hover {
+      background: #E5E8EB;
+    }
+
+    .btn-danger {
+      background: #FEECEB;
+      color: #E53935;
+    }
+    .btn-danger:hover {
+      background: #FDD9D7;
+    }
+
+    .btn-primary-link {
+      background: #191F28;
+      color: #FFFFFF;
+    }
+    .btn-primary-link:hover {
+      background: #333D4B;
+    }
+
+    /* 대화 토글 영역 */
+    .chat-preview-box {
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 0.8rem;
+      background: #FFFFFF;
+      border: 1px solid #E5E8EB;
+      border-radius: 12px;
+      margin-top: 0.6rem;
+    }
+
+    .chat-bubble-mini {
+      padding: 0.5rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      max-width: 85%;
+    }
+
+    .bubble-user {
+      background: #E8F3FF;
+      color: #191F28;
+      align-self: flex-end;
+    }
+
+    .bubble-bot {
+      background: #F2F4F6;
+      color: #333D4B;
+      align-self: flex-start;
+    }
+
+    /* 빈 상태 안내 */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #8B95A1;
+      background: #FAFAFB;
+      border-radius: 24px;
+      border: 1.5px dashed #E5E8EB;
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .empty-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #4E5968;
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .archive-stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+      }
+      .stat-card {
+        padding: 0.9rem;
+      }
+      .weather-summary-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.1rem;
+        gap: 0.6rem;
+      }
+      .record-card {
+        padding: 1.2rem 1rem;
+      }
+      .record-title {
+        font-size: 1.05rem;
+      }
+      .record-actions {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .record-actions button {
+        flex: 1;
+        min-width: 80px;
+        text-align: center;
+      }
+    }

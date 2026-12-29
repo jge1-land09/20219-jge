@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마음 우체통 - 선택 도우미</title>
+  <link rel="stylesheet" href="subpage.css">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="decision.css">
+</head>
+<body>
+  <div class="subpage-container">
+    <header class="sub-header">
+      <div>
+        <span class="brand-title">마음 우체통</span>
+        <span class="brand-category">· 선택 도우미</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button class="btn-theme-toggle" id="btnThemeToggle" onclick="toggleThemeMode()" title="낮/밤 모드 전환" style="border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 0.5rem 0.85rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">밤 모드</span>
+        </button>
+        <button class="btn-close-window" onclick="location.href='index.html'">🏠 메인으로</button>
+        <button class="btn-close-window" onclick="window.open('archive.html', '_blank')">📮 고민 보관함</button>
+        <button class="btn-close-window" onclick="window.close()">창 닫기</button>
+      </div>
+    </header>
+
+    <div class="page-hero">
+      <h1 class="page-title">무엇을 두고 고민 중이신가요?</h1>
+      <p class="page-desc">고민 중인 두 선택지를 적어주시면 각각의 장단점을 분석하고 최선의 선택을 추천해 드립니다.</p>
+    </div>
+
+    <div class="content-card">
+      <!-- 고민 주제 (예: 오늘의 저녁 메뉴) -->
+      <div class="input-row" style="margin-bottom: 1.2rem;">
+        <span class="input-label-badge" style="background: #FEE8A2; color: #6E4903;">고민 주제</span>
+        <input type="text" id="dilemmaTitle" class="opt-input" placeholder="어떤 고민으로 둘 중 고르고 계신가요? (예: 오늘의 저녁 메뉴 추천, 주말 계획)">
+      </div>
+
+      <div class="input-group" id="optionsContainer">
+        <div class="input-row">
+          <span class="input-label-badge">선택지 A</span>
+          <input type="text" id="optA" class="opt-input" placeholder="첫 번째 선택지 (예: 김치찌개)">
+        </div>
+        <div class="input-row">
+          <span class="input-label-badge">선택지 B</span>
+          <input type="text" id="optB" class="opt-input" placeholder="두 번째 선택지 (예: 부대찌개)">
+        </div>
+      </div>
+
+      <button class="btn-action" style="background: #FFF4D6; color: #73510C; width: 100%; font-size: 1.12rem;" onclick="analyzeAndDecide()">
+        ⚖️ 두 선택지 장단점 분석 &amp; 최종 결정 받기
+      </button>
+
+      <!-- 장단점 분석 및 추천 결과 박스 -->
+      <div class="analysis-result-box" id="analysisResultBox">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <span id="displayDilemmaTag" style="display: inline-block; background: #FFF4D6; color: #8C610F; font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 8px; margin-bottom: 0.3rem;">⚖️ 고민 주제</span>
+            <h2 style="font-size: 1.25rem; font-weight: 800; color: #73510C;" id="displayDilemmaTitle">🔍 장단점 비교 분석 리포트</h2>
+          </div>
+          <button class="btn-close-window" style="background: #FFFFFF; font-size: 0.85rem;" onclick="saveDecisionResult()">💾 이 결정 저장하기</button>
+        </div>
+        <p style="color: #6B7684; font-size: 0.92rem;">각 선택지가 가진 가치와 고려할 점을 객관적으로 비교해 드립니다.</p>
+
+        <!-- 2분할 카드 그리드 -->
+        <div class="comparison-grid">
+          <!-- 선택지 A 분석 -->
+          <div class="option-analysis-card">
+            <div class="opt-card-title" id="cardTitleA">선택지 A</div>
+            <div class="pros-box">
+              <span class="pros-title">👍 핵심 장점:</span><br>
+              <span id="prosA">새로운 자극과 색다른 즐거움을 줄 수 있으며, 몰입감과 성취감이 큽니다.</span>
+            </div>
+            <div class="cons-box">
+              <span class="cons-title">⚠️ 고려할 점:</span><br>
+              <span id="consA">적응하는 데 약간의 시간이나 관리가 필요할 수 있습니다.</span>
+            </div>
+          </div>
+
+          <!-- 선택지 B 분석 -->
+          <div class="option-analysis-card">
+            <div class="opt-card-title" id="cardTitleB">선택지 B</div>
+            <div class="pros-box">
+              <span class="pros-title">👍 핵심 장점:</span><br>
+              <span id="prosB">친숙하고 실패 확률이 낮으며, 부담 없이 편안하게 누릴 수 있는 실용성이 있습니다.</span>
+            </div>
+            <div class="cons-box">
+              <span class="cons-title">⚠️ 고려할 점:</span><br>
+              <span id="consB">시간이 지나면 다소 익숙해져서 신선함이 줄어들 가능성이 있습니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 최종 추천 배너 -->
+        <div class="final-verdict-banner">
+          <span class="verdict-badge">🏆 마음 우체통의 최종 추천</span>
+          <div class="verdict-title" id="chosenTitle">선택지</div>
+          <p class="verdict-reason" id="chosenReason">
+            지금의 당신에게는 더 큰 설렘과 확실한 만족감을 줄 수 있는 이 선택을 추천합니다! 망설이지 말고 도전해 보세요 ✨
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="decision.js"></script>
+</body>
+</html>

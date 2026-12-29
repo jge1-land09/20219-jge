@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>마음 우체통 1초 인터넷 배포 가이드</title>
+    <style>
+        body { font-family: 'Pretendard', -apple-system, sans-serif; background: #FFF9FA; color: #333; padding: 40px 20px; display: flex; justify-content: center; }
+        .card { max-width: 650px; background: white; border-radius: 20px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #FFE4E6; }
+        h1 { color: #E11D48; font-size: 24px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        p { color: #666; line-height: 1.6; font-size: 15px; }
+        .box { background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 12px; padding: 20px; margin: 20px 0; }
+        .step { display: flex; gap: 12px; margin-bottom: 15px; align-items: flex-start; }
+        .step-num { background: #FFE4E6; color: #E11D48; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        .step-text { font-size: 15px; line-height: 1.5; }
+        .btn { display: inline-block; background: #E11D48; color: white; text-decoration: none; padding: 12px 24px; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 12px rgba(225,29,72,0.3); transition: transform 0.2s; margin-top: 5px; }
+        .btn:hover { transform: translateY(-2px); }
+        .highlight { background: #FEF3C7; padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #92400E; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>💌 마음 우체통만의 전용 URL 만들기</h1>
+        <p>어디서든 친구나 선생님, 스마트폰으로 바로 접속할 수 있는 <b>진짜 인터넷 주소(https://...)</b>를 10초 만에 만들어드립니다!</p>
+        
+        <div class="box">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    제가 폴더에 만들어 둔 <b>[마음우체통_웹사이트.zip]</b> 파일을 확인합니다.
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    아래 버튼을 눌러 무료 배포 사이트(Netlify Drop)를 엽니다.<br>
+                    <a href="https://app.netlify.com/drop" target="_blank" class="btn">🚀 Netlify Drop 열기</a>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    화면에 보이는 점선 네모 박스 안에 <b>[마음우체통_웹사이트.zip]</b> 파일을 마우스로 끌어다 놓기만(Drop) 하세요!
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-text">
+                    <b>3초 뒤</b> 세상에 단 하나뿐인 전용 URL이 완성됩니다! (예: <span class="highlight">https://mind-mailbox.netlify.app</span>)
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 13px; color: #94A3B8;">로그인이나 결제 없이 완전 무료로 평생 유지되는 공식 사이트가 됩니다.</p>
+    </div>
+</body>
+</html>

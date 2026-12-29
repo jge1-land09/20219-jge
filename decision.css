@@ -1,0 +1,158 @@
+﻿    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #333D4B;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    .subpage-container { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 2rem; }
+    .sub-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid #F2F4F6; }
+    .brand-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #191F28; }
+    .brand-category { font-weight: 600; color: #6B7684; margin-left: 0.5rem; font-size: 1.15rem; }
+    .btn-close-window { background: #F2F4F6; border: none; border-radius: 12px; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 600; color: #4E5968; cursor: pointer; transition: background 0.2s; }
+    .btn-close-window:hover { background: #E5E8EB; }
+    .page-hero { text-align: center; margin: 1rem 0 1.5rem; }
+    .page-title { font-size: 1.85rem; font-weight: 700; color: #191F28; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .page-desc { font-size: 1.05rem; color: #6B7684; }
+    .content-card { background: #FFFFFF; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); border: 1px solid #F2F4F6; }
+    input[type="text"], textarea, select { width: 100%; border: 1.5px solid #E5E8EB; border-radius: 16px; padding: 1rem 1.2rem; font-size: 1rem; font-family: inherit; outline: none; transition: border-color 0.2s; background: #FAFAFB; color: #191F28; }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: #90C2DE; background: #FFFFFF; }
+    .btn-action { border: none; border-radius: 18px; padding: 1rem 2rem; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .btn-action:hover { transform: translateY(-2px); }
+    .btn-action:active { transform: translateY(0); }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .input-label-badge {
+      background: #FFF4D6;
+      color: #8A6517;
+      font-weight: 700;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* 장단점 비교 분석 결과 카드 */
+    .analysis-result-box {
+      display: none;
+      background: #FFFBF0;
+      border: 1.5px solid #F5E2AC;
+      border-radius: 24px;
+      padding: 2.2rem 1.8rem;
+      margin-top: 2rem;
+      animation: popIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .option-analysis-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 1.4rem;
+      border: 1px solid #F2E4C2;
+    }
+
+    .opt-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #191F28;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #E5E8EB;
+    }
+
+    .pros-box, .cons-box {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 0.5rem;
+    }
+    .pros-title {
+      color: #217346;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+    .cons-title {
+      color: #C25424;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* 최종 추천 배너 */
+    .final-verdict-banner {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 2px solid #F2D283;
+      box-shadow: 0 4px 16px rgba(138, 101, 23, 0.08);
+    }
+    .verdict-badge {
+      display: inline-block;
+      background: #FFF4D6;
+      color: #8C610F;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+    }
+    .verdict-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #73510C;
+      margin-bottom: 0.4rem;
+    }
+    .verdict-reason {
+      font-size: 0.98rem;
+      color: #4E5968;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+      }
+      .input-label-badge {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.85rem;
+        align-self: flex-start;
+      }
+      .analysis-result-box {
+        padding: 1.5rem 1.1rem;
+      }
+      .verdict-title {
+        font-size: 1.3rem;
+      }
+    }

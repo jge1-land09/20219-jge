@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마음 우체통 - 나의 고민 보관함</title>
+  <link rel="stylesheet" href="subpage.css">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="archive.css">
+</head>
+<body>
+  <div class="subpage-container">
+    <!-- 상단 헤더 -->
+    <header class="sub-header">
+      <div>
+        <span class="brand-title">마음 우체통</span>
+        <span class="brand-category">📮 나의 고민 보관함</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button class="btn-theme-toggle" id="btnThemeToggle" onclick="toggleThemeMode()" title="낮/밤 모드 전환" style="border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 0.5rem 0.85rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">밤 모드</span>
+        </button>
+        <button class="btn-close-window" onclick="location.href='index.html'">🏠 메인으로</button>
+        <button class="btn-close-window" onclick="refreshArchive()" title="새로고침">🔄 새로고침</button>
+        <button class="btn-close-window" onclick="window.close()">창 닫기</button>
+      </div>
+    </header>
+
+    <!-- 페이지 소개 -->
+    <section class="page-hero">
+      <h1 class="page-title">지금까지 마주한 당신의 마음 기록</h1>
+      <p class="page-desc">고민 상담, 문제 해결, 선택 도우미에서 나눈 모든 이야기들이 안전하게 보관되어 있습니다.</p>
+    </section>
+
+    <!-- 오늘 마음 날씨 요약 배너 -->
+    <div id="weatherBannerContainer"></div>
+
+    <!-- 통계 요약 바 -->
+    <div class="archive-stats-bar">
+      <div class="stat-card">
+        <span class="stat-icon">💬</span>
+        <div class="stat-count" id="countCounsel">0</div>
+        <div class="stat-label">상담 대화</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💌</span>
+        <div class="stat-count" id="countPrescription">0</div>
+        <div class="stat-label">마음 처방전</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💡</span>
+        <div class="stat-count" id="countSolution">0</div>
+        <div class="stat-label">문제 해결책</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⚖️</span>
+        <div class="stat-count" id="countDecision">0</div>
+        <div class="stat-label">선택 결정기록</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🎋</span>
+        <div class="stat-count" id="countBamboo">0</div>
+        <div class="stat-label">대나무숲 글</div>
+      </div>
+    </div>
+
+    <!-- 필터 탭 -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('all', this)">전체 보기</button>
+      <button class="tab-btn" onclick="switchTab('prescription', this)">💌 마음 처방전</button>
+      <button class="tab-btn" onclick="switchTab('counsel', this)">💬 고민 상담</button>
+      <button class="tab-btn" onclick="switchTab('solution', this)">💡 문제 해결</button>
+      <button class="tab-btn" onclick="switchTab('decision', this)">⚖️ 선택 도우미</button>
+      <button class="tab-btn" onclick="switchTab('bamboo', this)">🎋 대나무숲 글</button>
+    </div>
+
+    <!-- 기록 리스트 컨테이너 -->
+    <div class="record-list" id="recordList">
+      <!-- 자바스크립트로 동적 렌더링 -->
+    </div>
+
+    <!-- 하단 전체 삭제 버튼 -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid #F2F4F6;">
+      <span style="font-size: 0.85rem; color: #8B95A1;">모든 기록은 브라우저에만 안전하게 보관되며 외부로 유출되지 않습니다.</span>
+      <button class="btn-small btn-danger" onclick="clearAllData()">🗑️ 보관함 전체 비우기</button>
+    </div>
+  </div>
+
+  <script src="archive.js"></script>
+</body>
+</html>

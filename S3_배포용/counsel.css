@@ -1,0 +1,490 @@
+﻿    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #333D4B;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    .subpage-container { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 2rem; }
+    .sub-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid #F2F4F6; }
+    .brand-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #191F28; }
+    .brand-category { font-weight: 600; color: #6B7684; margin-left: 0.5rem; font-size: 1.15rem; }
+    .btn-close-window { background: #F2F4F6; border: none; border-radius: 12px; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 600; color: #4E5968; cursor: pointer; transition: background 0.2s; }
+    .btn-close-window:hover { background: #E5E8EB; }
+    .page-hero { text-align: center; margin: 1rem 0 1.5rem; }
+    .page-title { font-size: 1.85rem; font-weight: 700; color: #191F28; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .page-desc { font-size: 1.05rem; color: #6B7684; }
+    .content-card { background: #FFFFFF; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); border: 1px solid #F2F4F6; }
+    input[type="text"], textarea, select { width: 100%; border: 1.5px solid #E5E8EB; border-radius: 16px; padding: 1rem 1.2rem; font-size: 1rem; font-family: inherit; outline: none; transition: border-color 0.2s; background: #FAFAFB; color: #191F28; }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: #90C2DE; background: #FFFFFF; }
+    .btn-action { border: none; border-radius: 18px; padding: 1rem 2rem; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .btn-action:hover { transform: translateY(-2px); }
+    .btn-action:active { transform: translateY(0); }
+
+    /* 상담사 선택 옵션 카드 */
+    .counselor-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .counselor-card {
+      padding: 1.8rem 1.6rem;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 2px solid transparent;
+    }
+    .counselor-card:hover {
+      transform: translateY(-4px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #191F28;
+      margin-bottom: 0.4rem;
+    }
+    .card-desc {
+      font-size: 0.98rem;
+      color: #4E5968;
+      line-height: 1.5;
+    }
+
+    /* 1. 감정 공감형 (친근한 반말) */
+    .counselor-empathy {
+      background-color: #FFE8E0;
+    }
+    .counselor-empathy:hover {
+      background-color: #FFDFD5;
+      border-color: #FFAE99;
+    }
+    .counselor-empathy .badge {
+      color: #D35436;
+    }
+
+    /* 2. 현실 조언형 */
+    .counselor-realistic {
+      background-color: #E3F0F7;
+    }
+    .counselor-realistic:hover {
+      background-color: #D6E8F2;
+      border-color: #92C6E4;
+    }
+    .counselor-realistic .badge {
+      color: #266E99;
+    }
+
+    /* 3. 묵묵한 경청형 */
+    .counselor-listening {
+      background-color: #EAF2EC;
+    }
+    .counselor-listening:hover {
+      background-color: #DDECE0;
+      border-color: #A2CFAB;
+    }
+    .counselor-listening .badge {
+      color: #1E5C2D;
+    }
+
+    /* 4. 생각을 밝혀주는 질문형 */
+    .counselor-question {
+      background-color: #F4ECF8;
+    }
+    .counselor-question:hover {
+      background-color: #EBDDF2;
+      border-color: #CAAEE0;
+    }
+    .counselor-question .badge {
+      color: #6C2B8E;
+    }
+
+    /* ========================================================
+       대형 확장 대화창 (요구사항: 더 길고 크게)
+       ======================================================== */
+    .chat-box {
+      display: none;
+      flex-direction: column;
+      gap: 1.2rem;
+      width: 100%;
+    }
+
+    .chat-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFB;
+      padding: 1rem 1.4rem;
+      border-radius: 20px;
+      border: 1px solid #F2F4F6;
+    }
+
+    .chat-history {
+      background: #FAFAFB;
+      border-radius: 26px;
+      padding: 2.2rem 1.8rem;
+      min-height: 520px; /* 세로로 길고 시원하게 확대 */
+      max-height: 640px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border: 1px solid #F2F4F6;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 1.15rem 1.4rem;
+      border-radius: 22px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      word-break: break-word;
+      animation: msgPop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid #E5E8EB;
+      color: #191F28;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: #FFE8E0;
+      color: #24292E;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .chat-input-bar input[type="text"] {
+      padding: 1.15rem 1.4rem;
+      font-size: 1.05rem;
+      border-radius: 20px;
+    }
+
+    .btn-send {
+      background: #FFE8E0;
+      color: #24292E;
+      border: none;
+      border-radius: 20px;
+      padding: 1.15rem 2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .btn-send:hover {
+      background: #FFDFD5;
+      transform: translateY(-2px);
+    }
+
+    /* 마음 처방전 버튼 및 모달 스타일 */
+    .btn-prescription-trigger {
+      background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+      color: #E65100;
+      border: 1.5px solid #FFCC80;
+      border-radius: 14px;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+    .btn-prescription-trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(230, 81, 0, 0.15);
+    }
+
+    /* 채팅창 내 마음 처방전 발급 카드 버블 */
+    .rx-chat-bubble {
+      align-self: center;
+      width: 100%;
+      max-width: 86%;
+      background: linear-gradient(135deg, #FFFDF8 0%, #FFF4E5 100%);
+      border: 2px solid #FFD8A8;
+      border-radius: 24px;
+      padding: 1.3rem 1.6rem;
+      box-shadow: 0 8px 24px rgba(230, 81, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: rxBubblePop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      margin: 0.8rem 0;
+    }
+
+    .rx-chat-bubble:hover {
+      transform: translateY(-3px) scale(1.01);
+      border-color: #FFA94D;
+      box-shadow: 0 12px 28px rgba(230, 81, 0, 0.14);
+    }
+
+    @keyframes rxBubblePop {
+      from { opacity: 0; transform: translateY(12px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .rx-bubble-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #E65100;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .rx-bubble-desc {
+      font-size: 0.94rem;
+      color: #4E5968;
+      line-height: 1.55;
+    }
+
+    .rx-bubble-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.2rem;
+    }
+
+    .rx-bubble-action-btn {
+      background: linear-gradient(135deg, #FF922B 0%, #E65100 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 12px rgba(230, 81, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .rx-bubble-action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes rxBtnPulse {
+      from { transform: scale(1); box-shadow: 0 0 0 rgba(230, 81, 0, 0); }
+      to { transform: scale(1.04); box-shadow: 0 0 16px rgba(230, 81, 0, 0.35); }
+    }
+
+    .prescription-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .prescription-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 580px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      border: 2px solid #FFF3E0;
+      position: relative;
+      animation: modalPop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .rx-stamp {
+      position: absolute;
+      top: 1.8rem;
+      right: 2rem;
+      border: 2px dashed #E65100;
+      color: #E65100;
+      padding: 0.4rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transform: rotate(5deg);
+      user-select: none;
+    }
+
+    .rx-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .rx-badge {
+      display: inline-block;
+      background: #FFF3E0;
+      color: #E65100;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+    }
+
+    .rx-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #191F28;
+      letter-spacing: -0.02em;
+    }
+
+    .rx-meta {
+      font-size: 0.9rem;
+      color: #8B95A1;
+      margin-top: 0.3rem;
+    }
+
+    .rx-section {
+      background: #FAFAFB;
+      border: 1px solid #F2F4F6;
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .rx-section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #6B7684;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .rx-section-content {
+      font-size: 1rem;
+      color: #24292E;
+      line-height: 1.6;
+    }
+
+    .rx-todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .rx-todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      color: #333D4B;
+    }
+
+    .rx-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #F2F4F6;
+    }
+
+    @media (max-width: 640px) {
+      .counselor-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .counselor-card {
+        padding: 1.4rem;
+        border-radius: 20px;
+      }
+      .chat-top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.9rem 1.1rem;
+      }
+      .chat-top-bar > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .btn-prescription-trigger {
+        width: 100%;
+        justify-content: center;
+      }
+      .chat-history {
+        min-height: 380px;
+        max-height: 480px;
+        padding: 1.2rem 0.9rem;
+      }
+      .message {
+        max-width: 88%;
+        font-size: 0.98rem;
+        padding: 0.95rem 1.15rem;
+      }
+      .chat-input-bar {
+        gap: 0.5rem;
+      }
+      .chat-input-bar input[type="text"] {
+        padding: 0.9rem 1.1rem;
+        font-size: 0.98rem;
+      }
+      .btn-send {
+        padding: 0.9rem 1.3rem;
+        font-size: 0.98rem;
+      }
+      .prescription-card {
+        padding: 1.6rem 1.2rem;
+      }
+      .rx-stamp {
+        display: none;
+      }
+      .rx-title {
+        font-size: 1.3rem;
+      }
+      .rx-modal-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .rx-modal-actions button {
+        width: 100%;
+      }
+    }

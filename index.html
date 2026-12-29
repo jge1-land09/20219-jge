@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>마음 우체통 - 일상 고민 해결 서비스</title>
+  <!-- 한글 웹폰트 Pretendard 로드 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 헤더 -->
+    <header class="header">
+      <div class="header-branding">
+        <div class="logo" onclick="location.reload()">마음 우체통</div>
+        <p class="brand-slogan">말 못 할 마음의 짐, 당신의 온도를 담아 우체통에 띄워보세요 🍃</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-theme-toggle" id="btnThemeToggle" onclick="toggleThemeMode()" aria-label="야간 모드 전환" title="낮/밤 모드 전환">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">밤 모드</span>
+        </button>
+        <button class="btn-archive-link" id="btnOpenArchive" aria-label="고민 보관함">
+          📮 나의 고민 보관함
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. 오늘의 마음 날씨 섹션 (컴팩트 슬림) -->
+    <section class="mind-weather-section">
+      <div class="weather-header">
+        <span class="weather-title">오늘 당신의 마음 날씨는 어떤가요?</span>
+      </div>
+      <div class="weather-button-group" id="weatherButtonGroup">
+        <button class="weather-btn" data-weather="맑음" onclick="selectMindWeather('맑음', '☀️', '마음이 따뜻하고 밝은 날이에요. 이 기분 좋은 온기가 오래 머물기를 바라요 ✨')">
+          <span class="weather-icon">☀️</span>
+          <span class="weather-label">맑음</span>
+        </button>
+        <button class="weather-btn" data-weather="구름조금" onclick="selectMindWeather('구름조금', '⛅', '크고 작은 생각들이 스치지만, 차분하고 평온한 하루예요 🍃')">
+          <span class="weather-icon">⛅</span>
+          <span class="weather-label">구름 조금</span>
+        </button>
+        <button class="weather-btn" data-weather="흐림" onclick="selectMindWeather('흐림', '☁️', '마음이 조금 답답하고 안개가 낀 기분인가요? 무리하지 말고 쉬어가도 괜찮아요 ☕')">
+          <span class="weather-icon">☁️</span>
+          <span class="weather-label">흐림</span>
+        </button>
+        <button class="weather-btn" data-weather="비" onclick="selectMindWeather('비', '🌧️', '마음에 촉촉하게 비가 내리는 날이네요. 당신의 지친 마음을 가만히 안아줄게요 ☔')">
+          <span class="weather-icon">🌧️</span>
+          <span class="weather-label">비</span>
+        </button>
+        <button class="weather-btn" data-weather="천둥번개" onclick="selectMindWeather('천둥번개', '⛈️', '감정이 요동치고 혼란스러웠나요? 화나고 답답한 마음, 다 쏟아내도 괜찮아요 🔥')">
+          <span class="weather-icon">⛈️</span>
+          <span class="weather-label">천둥번개</span>
+        </button>
+      </div>
+      <div class="weather-message-box" id="weatherMessageBox" style="display: none;">
+        <span id="weatherQuote"></span>
+      </div>
+    </section>
+
+    <!-- 2열 레이아웃: [좌: 포춘쿠키 & 롤링페이퍼 상하 배치] - [우: 4대 핵심 서비스 카드 (2x2 그리드)] -->
+    <div class="panorama-main-layout">
+      <!-- 좌측: 이벤트 통합 패널 (위: 포춘쿠키 / 아래: 마음 롤링페이퍼) -->
+      <aside class="left-events-panel">
+        <!-- 1. 오늘의 위로 포춘쿠키 -->
+        <div class="fortune-card">
+          <div class="mini-event-badge badge-fortune">✨ DAILY EVENT</div>
+          <div class="fortune-header">
+            <span>🥠</span>
+            <span>오늘의 포춘쿠키</span>
+          </div>
+          <div class="fortune-cookie-wrapper" id="btnFortuneCookie" onclick="crackFortuneCookie()" title="포춘쿠키를 눌러보세요!">
+            <span class="fortune-cookie-icon" id="cookieIcon">🥠</span>
+          </div>
+          <div class="fortune-tap-hint" id="fortuneTapHint">하루 1번 열기 (매일 아침 9시 리셋) ✨</div>
+          <div class="fortune-message-paper" id="fortunePaper" style="display: none;">
+            <span id="fortuneText"></span>
+          </div>
+          <button class="fortune-cookie-btn" id="btnOpenCookie" onclick="crackFortuneCookie()">
+            <span id="cookieBtnText">🥠 쿠키 열어보기</span>
+          </button>
+        </div>
+
+        <!-- 2. 마음 롤링페이퍼 -->
+        <div class="ticker-card">
+          <div class="mini-event-badge badge-ticker">💌 MINI EVENT</div>
+          <div class="ticker-header">
+            <div class="ticker-title">
+              <span>💬</span>
+              <span>마음 롤링페이퍼</span>
+            </div>
+            <span class="ticker-badge">실시간</span>
+          </div>
+          <div class="ticker-display-box">
+            <div class="ticker-item" id="tickerItem">
+              <div class="ticker-content" id="tickerText">"오늘 하루도 버텨내느라 정말 고생 많았어 🤍"</div>
+              <div class="ticker-meta">
+                <span id="tickerAuthor">익명의 우편배달부</span>
+                <button class="cheer-heart-btn" id="btnCheerHeart" onclick="toggleCheerHeart(event)" title="따뜻한 응원 하트 보내기" aria-label="응원 하트">
+                  <span class="heart-icon" id="heartIcon">🤍</span>
+                  <span class="heart-count" id="heartCount">12</span>
+                </button>
+                <span id="tickerTime">방금 전</span>
+              </div>
+            </div>
+          </div>
+          <div class="ticker-input-row">
+            <input type="text" class="ticker-input" id="tickerInput" placeholder="응원 한마디 남기기" maxlength="30" onkeydown="if(event.key==='Enter') submitCheerMessage()">
+            <button class="ticker-submit-btn" onclick="submitCheerMessage()">보내기</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 우측: 4대 핵심 서비스 카드 (2x2 그리드) -->
+      <main class="center-cards-wrapper">
+        <div class="card-grid">
+          <!-- 1. 고민 상담 -->
+          <button class="keyword-card card-counsel" id="btnCounsel" aria-label="고민 상담">
+            <span class="card-title">고민 상담</span>
+          </button>
+
+          <!-- 2. 문제 해결 -->
+          <button class="keyword-card card-solution" id="btnSolution" aria-label="문제 해결">
+            <span class="card-title">문제 해결</span>
+          </button>
+
+          <!-- 3. 선택 도우미 -->
+          <button class="keyword-card card-decision" id="btnDecision" aria-label="선택 도우미">
+            <span class="card-title">선택 도우미</span>
+          </button>
+
+          <!-- 4. 대나무숲 -->
+          <button class="keyword-card card-bamboo" id="btnBamboo" aria-label="대나무숲">
+            <span class="card-title">대나무숲</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>

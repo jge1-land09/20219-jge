@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마음 우체통 - 고민 상담</title>
+  <link rel="stylesheet" href="subpage.css">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="counsel.css">
+</head>
+<body>
+  <div class="subpage-container">
+    <!-- 헤더 -->
+    <header class="sub-header">
+      <div>
+        <span class="brand-title">마음 우체통</span>
+        <span class="brand-category">· 고민 상담</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button class="btn-theme-toggle" id="btnThemeToggle" onclick="toggleThemeMode()" title="낮/밤 모드 전환" style="border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 0.5rem 0.85rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">밤 모드</span>
+        </button>
+        <button class="btn-close-window" onclick="location.href='index.html'">🏠 메인으로</button>
+        <button class="btn-close-window" onclick="window.open('archive.html', '_blank')">📮 고민 보관함</button>
+        <button class="btn-close-window" onclick="window.close()">창 닫기</button>
+      </div>
+    </header>
+
+    <!-- 상담사 선택 화면 -->
+    <section id="selectionSection">
+      <div class="page-hero">
+        <h1 class="page-title">누구와 이야기 나누고 싶으신가요?</h1>
+        <p class="page-desc">원하시는 대화 스타일의 상담사를 선택해 주세요. 대화를 2~3회 나누시면 맞춤 [마음 처방전]을 조제해 드립니다 💊💌</p>
+      </div>
+
+      <!-- 이전 대화 이어하기 안내 배너 (저장된 기록이 있을 때 표시) -->
+      <div id="resumeBanner" style="display: none; background: #FFFBF0; border: 1.5px solid #FFE6A3; border-radius: 18px; padding: 1rem 1.4rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.95rem; color: #7A570A; font-weight: 600;">📜 이전에 나누던 상담 대화 기록이 있습니다.</span>
+        <button class="btn-close-window" style="background: #FFEAA8; color: #5C4105;" onclick="resumeChat()">이어서 대화하기</button>
+      </div>
+
+      <div class="counselor-grid">
+        <!-- 1. 감정 공감형 (친근한 반말) -->
+        <div class="counselor-card counselor-empathy" onclick="startChat('감정 공감형', true)">
+          <div class="badge">🌸 다정한 공감 상담사 (친근한 반말)</div>
+          <div class="card-title">1. 친근하게 공감 먼저 해주는 상담사</div>
+          <p class="card-desc">"많이 속상하고 힘들었지? 잘잘못 따지지 않고 오롯이 네 편에서 다 들어줄게. 편하게 반말로 이야기해봐!"</p>
+        </div>
+
+        <!-- 2. 현실 조언형 -->
+        <div class="counselor-card counselor-realistic" onclick="startChat('현실 조언형', true)">
+          <div class="badge">💡 현실 조언형 상담사 (객관적 솔루션)</div>
+          <div class="card-title">2. 현실적인 조언을 먼저 해주는 상담사</div>
+          <p class="card-desc">"상황을 냉철하고 차분하게 분석하고, 지금 당장 실천할 수 있는 현실적인 답을 드려요."</p>
+        </div>
+
+        <!-- 3. 묵묵한 경청형 (신규) -->
+        <div class="counselor-card counselor-listening" onclick="startChat('묵묵한 경청형', true)">
+          <div class="badge">🌿 묵묵한 경청형 상담사 (온전한 비움)</div>
+          <div class="card-title">3. 조언 없이 묵묵히 들어주는 상담사</div>
+          <p class="card-desc">"섣부른 판단이나 조언 없이, 마음속 응어리가 다 비워질 때까지 끝까지 가만히 고개 끄덕이며 들어줄게."</p>
+        </div>
+
+        <!-- 4. 생각을 밝혀주는 질문형 (신규) -->
+        <div class="counselor-card counselor-question" onclick="startChat('생각을 밝혀주는 질문형', true)">
+          <div class="badge">🧭 통찰을 이끄는 질문형 상담사 (코칭 모드)</div>
+          <div class="card-title">4. 스스로 답을 찾게 도와주는 질문형 상담사</div>
+          <p class="card-desc">"답은 이미 당신의 마음속에 있어요. 좋은 질문을 통해 스스로 안개를 걷어내고 명확한 답을 찾도록 도와드릴게요."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대화창 화면 (더 길고 크게 확장) -->
+    <section class="chat-box" id="chatSection">
+      <div class="chat-top-bar">
+        <h2 id="currentCounselorName" style="font-size: 1.25rem; font-weight: 700; color: #191F28;">상담사</h2>
+        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+          <button class="btn-prescription-trigger" id="btnGetPrescription" onclick="openPrescriptionModal()">💌 마음 처방전 받기</button>
+          <button class="btn-close-window" style="background: #FFFFFF;" onclick="clearAndRestart()">🔄 새로 시작</button>
+          <button class="btn-close-window" onclick="resetSelection()">상담사 변경</button>
+        </div>
+      </div>
+
+      <!-- 세로로 길고 넉넉한 대화 히스토리 -->
+      <div class="chat-history" id="chatHistory">
+        <!-- 메시지 영역 -->
+      </div>
+
+      <div class="chat-input-bar">
+        <input type="text" id="chatInput" placeholder="고민을 편안하게 적어주세요..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button class="btn-send" id="btnSend" onclick="sendMessage()">보내기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 마음 처방전 모달 (위로 카드) -->
+  <div class="prescription-modal-overlay" id="prescriptionModal" onclick="if(event.target===this) closePrescriptionModal()">
+    <div class="prescription-card">
+      <div class="rx-stamp" id="rxStamp">MIND RX CERTIFIED</div>
+      <div class="rx-header">
+        <span class="rx-badge" id="rxBadge">📮 마음 우체통 특별 처방전</span>
+        <h3 class="rx-title" id="rxTitle">오늘 당신을 위한 온기 처방전</h3>
+        <p class="rx-meta" id="rxMetaInfo">발급일: 2026. 12. 28 · 담당: 감정 공감형 상담사</p>
+      </div>
+
+      <!-- 1. 고민 핵심 요약 -->
+      <div class="rx-section">
+        <div class="rx-section-label" id="rxSummaryLabel">💭 오늘 나눈 마음의 핵심</div>
+        <div class="rx-section-content" id="rxWorrySummary">
+          마음속 깊은 곳에 쌓아두었던 무거운 생각들을 용기 내어 털어놓았습니다. 혼자 끌어안고 끙끙 앓던 시간 동안 정말 수고 많으셨습니다.
+        </div>
+      </div>
+
+      <!-- 2. 상담사의 위로 메시지 -->
+      <div class="rx-section" style="background: #FFFBF0; border-color: #FFE6A3;">
+        <div class="rx-section-label" id="rxCounselorWarmthLabel" style="color: #E65100;">🌸 상담사가 건네는 마음 온기</div>
+        <div class="rx-section-content" id="rxCounselorWarmth" style="color: #4A3205; font-weight: 500;">
+          "당신이 느낀 모든 감정은 잘못된 것이 아니에요. 잠시 흔들렸을 뿐, 당신은 이미 스스로 일어설 수 있는 단단함을 품고 있습니다."
+        </div>
+      </div>
+
+      <!-- 3. 실천 처방 리스트 -->
+      <div class="rx-section">
+        <div class="rx-section-label" id="rxTodoListLabel">💊 오늘의 3대 안심 실천 처방 (Rx)</div>
+        <ul class="rx-todo-list" id="rxTodoList">
+          <li class="rx-todo-item">☕ <strong>1. 따뜻한 음료 한 잔 마시기:</strong> 가슴에 맺힌 차가운 긴장을 녹여주세요.</li>
+          <li class="rx-todo-item">🛌 <strong>2. 오늘 밤만큼은 '내 탓' 하지 않기:</strong> 당신은 오늘 하루도 최선을 다했습니다.</li>
+          <li class="rx-todo-item">🌬️ <strong>3. 깊은 심호흡 세 번 하기:</strong> 숨을 천천히 들이쉬고 내쉬며 몸에 쉼을 선물하세요.</li>
+        </ul>
+      </div>
+
+      <!-- 모달 액션 버튼 -->
+      <div class="rx-modal-actions">
+        <button class="btn-close-window" onclick="copyPrescriptionText()">📋 텍스트 복사</button>
+        <button class="btn-close-window" style="background: #E65100; color: #FFFFFF; font-weight: 700;" onclick="downloadPrescriptionImage()">📥 이미지로 저장</button>
+        <button class="btn-close-window" style="background: #191F28; color: #FFFFFF;" onclick="savePrescriptionToArchive()">📮 보관함에 저장</button>
+        <button class="btn-close-window" onclick="closePrescriptionModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="counsel.js"></script>
+</body>
+</html>
